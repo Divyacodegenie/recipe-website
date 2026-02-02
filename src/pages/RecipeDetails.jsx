@@ -48,5 +48,6 @@ function RecipeDetails() {
     </div>
   )
 }
+getRecipeById(id)
 
 export default RecipeDetails
