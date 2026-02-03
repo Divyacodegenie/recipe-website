@@ -1,8 +1,18 @@
-import axios from "axios"
+import axios from "axios";
 
-const API = axios.create({
-  baseURL: "https://recipe-website-ap7d.onrender.com/api"
-})
+const API_BASE_URL = "https://recipe-website-ap7d.onrender.com/api/recipes";
 
-export const getRecipes = () => API.get("/recipes")
-export const getRecipeById = (id) => API.get(`/recipes/${id}`)
+// get all recipes
+export const getRecipes = () => {
+  return axios.get(API_BASE_URL);
+};
+
+// get recipe by id
+export const getRecipeById = (id) => {
+  return axios.get(`${API_BASE_URL}/${id}`);
+};
+
+// add recipe
+export const addRecipe = (recipeData) => {
+  return axios.post(API_BASE_URL, recipeData);
+};

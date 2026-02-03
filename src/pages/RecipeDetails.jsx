@@ -1,30 +1,29 @@
-import { useParams } from "react-router-dom"
-import { useEffect, useState } from "react"
-import axios from "axios"
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getRecipeById } from "../services/api";
 
 function RecipeDetails() {
-  const { id } = useParams()
-  const [recipe, setRecipe] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const { id } = useParams();
+  const [recipe, setRecipe] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchRecipe()
-  }, [id])
+    fetchRecipe();
+  }, [id]);
 
   const fetchRecipe = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/recipes")
-      const foundRecipe = res.data.find(r => r._id === id)
-      setRecipe(foundRecipe)
+      const res = await getRecipeById(id);
+      setRecipe(res.data);
     } catch (error) {
-      console.log(error)
+      console.error(error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  if (loading) return <h2>Loading...</h2>
-  if (!recipe) return <h2>Recipe not found</h2>
+  if (loading) return <h2>Loading...</h2>;
+  if (!recipe) return <h2>Recipe not found</h2>;
 
   return (
     <div style={{ padding: "20px" }}>
@@ -46,8 +45,9 @@ function RecipeDetails() {
         ))}
       </ol>
     </div>
-  )
+  );
 }
-getRecipeById(id)
 
-export default RecipeDetails
+export default RecipeDetails;
+
+
